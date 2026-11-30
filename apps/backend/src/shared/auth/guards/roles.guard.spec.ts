@@ -23,7 +23,7 @@ const contextFor = (handler: () => void, role: string): ExecutionContext =>
 describe('RolesGuard', () => {
   const guard = new RolesGuard(new Reflector());
 
-  it('lets an admin through to an admin-only handler', () => {
+  it('lets an admin reach an admin-only handler', () => {
     expect(
       guard.canActivate(contextFor(AdminOnly.prototype.handler, 'admin')),
     ).toBe(true);
