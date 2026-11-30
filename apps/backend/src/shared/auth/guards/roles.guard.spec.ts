@@ -40,4 +40,10 @@ describe('RolesGuard', () => {
       guard.canActivate(contextFor(AdminOnly.prototype.open, 'user')),
     ).toBe(true);
   });
+
+  it('lets an admin through to a handler without roles', () => {
+    expect(
+      guard.canActivate(contextFor(AdminOnly.prototype.open, 'admin')),
+    ).toBe(true);
+  });
 });
